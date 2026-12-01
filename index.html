@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sameh Samir — Portfolio</title>
-<meta name="description" content="Sameh Samir: who I am, what I do, selected work, and how to reach me.">
+<title>Sameh Samir Ismail — Portfolio</title>
+<meta name="description" content="Sameh Samir Ismail, Senior Business Analyst and Solution Architect in Riyadh: who I am, what I do, selected work, and how to reach me.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -35,20 +35,21 @@
   h1, h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; line-height: 1.15; }
   header { padding: 88px 0 56px; }
   .eyebrow { color: var(--accent); font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
-  header h1 { font-size: clamp(38px, 7vw, 60px); margin: 10px 0 18px; }
-  header p { font-size: 19px; color: var(--muted); max-width: 620px; margin: 0; }
+  header h1 { font-size: clamp(36px, 7vw, 58px); margin: 10px 0 18px; }
+  header p { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0; }
   section { padding: 56px 0; border-top: 1px solid var(--line); }
   section h2 { font-size: 30px; margin: 0 0 18px; }
-  .lead { color: var(--muted); max-width: 640px; }
-  .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding: 0; list-style: none; }
+  .lead { color: var(--muted); max-width: 680px; }
+  .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; padding: 0; list-style: none; }
   .skills li { background: var(--accent-soft); color: var(--accent); padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 500; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px;
           display: flex; flex-direction: column; transition: transform .15s, border-color .15s; }
   .card:hover { transform: translateY(-3px); border-color: var(--accent); }
   .card .num { font-family: Fraunces, Georgia, serif; color: var(--accent); font-size: 22px; }
-  .card h3 { margin: 8px 0 6px; font-size: 18px; }
+  .card h3 { margin: 8px 0 6px; font-size: 18px; line-height: 1.3; }
   .card p { color: var(--muted); margin: 0 0 16px; flex: 1; }
+  .services .card p { margin: 0; }
   .card a { color: var(--accent); font-weight: 600; text-decoration: none; font-size: 14px; }
   .contact { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
   .btn { display: inline-block; padding: 11px 18px; border-radius: 10px; border: 1px solid var(--line);
@@ -62,7 +63,7 @@
 <body>
 <nav>
   <div class="wrap">
-    <a class="brand" href="#top">Sameh Samir</a>
+    <a class="brand" href="#top">Sameh Samir Ismail</a>
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#what">What I do</a></li>
@@ -74,69 +75,71 @@
 
 <main class="wrap" id="top">
   <header>
-    <div class="eyebrow">Portfolio</div>
-    <h1>Hi, I'm Sameh Samir.</h1>
-    <!-- EDIT: one-line headline about you -->
-    <p>I turn ideas and data into clear, useful work that helps people make better decisions.</p>
+    <div class="eyebrow">Riyadh · Banking, Fintech &amp; Government</div>
+    <h1>Hi, I'm Sameh Samir Ismail.</h1>
+    <p>Senior Business Analyst and Solution Architect. I turn what business teams need into requirements engineers can build from without guessing.</p>
   </header>
 
   <section id="about">
     <h2>Who am I?</h2>
-    <!-- EDIT: a short paragraph about yourself -->
-    <p class="lead">I'm a professional who cares about doing things properly: understanding the problem first, keeping the solution simple, and explaining the result so anyone can act on it. Replace this paragraph with your own story: where you're based, your background, and what drives you.</p>
+    <p class="lead">I'm a senior business analyst and solution architect based in Riyadh. For more than 20 years I've worked on banking and government systems in Saudi Arabia, for SNB, SNB Capital, Al Rajhi Bank, Bank Al Jazira, SASO and the General Court of Audit.</p>
+    <p class="lead">I spent my first ten years as an Oracle CRM developer at SNB, and I still think like one. When a business team describes what it needs, I'm already working out the data and integrations behind it and where it could break. Today I'm Manager of EPM Processes and Standards at EJADA.</p>
   </section>
 
   <section id="what">
     <h2>What I do</h2>
-    <!-- EDIT: describe your services / role and update the skill tags -->
-    <p class="lead">I help teams and clients go from a messy starting point to a finished, polished result. Describe your main role or services here in two or three sentences.</p>
+    <div class="grid services">
+      <div class="card"><h3>Business analysis</h3><p>Requirements workshops with stakeholders, then BRDs, use cases, user stories and BPMN process maps that business owners sign off, carried through UAT.</p></div>
+      <div class="card"><h3>Presales &amp; solution consulting</h3><p>Architecture, scope, demos and proofs of concept for bids, shaped so the delivery team can actually deliver them.</p></div>
+      <div class="card"><h3>Cloud &amp; DR programs</h3><p>PMO governance for Al Rajhi Bank's cloud migration, including the Skytap on Azure requirements with Microsoft, and the General Court of Audit's DR program.</p></div>
+      <div class="card"><h3>Reporting &amp; automation</h3><p>Power BI dashboards for management, and AI agents built in Microsoft Copilot Studio with RAG for day-to-day PMO work.</p></div>
+    </div>
     <ul class="skills">
-      <li>Skill one</li>
-      <li>Skill two</li>
-      <li>Skill three</li>
-      <li>Skill four</li>
+      <li>TOGAF 9</li>
+      <li>Certified ScrumMaster</li>
+      <li>ITIL</li>
+      <li>Google Cloud Digital Leader</li>
+      <li>Solution Architecture</li>
+      <li>Digital Transformation</li>
     </ul>
   </section>
 
   <section id="work">
     <h2>Examples of my work</h2>
-    <!-- EDIT: replace titles, descriptions and links with your real projects -->
     <div class="grid">
       <article class="card">
         <span class="num">01</span>
-        <h3>Project One</h3>
-        <p>A short description of the problem, what you built, and the result it delivered.</p>
-        <a href="#">View project →</a>
+        <h3>SASO Electronic Portal for Industrial Facilities</h3>
+        <p>Government portal where Saudi industrial facilities apply for ISO certificates. I led this program at EJADA from requirements to delivery.</p>
+        <a href="https://ie.saso.gov.sa/Pages/Home.aspx" target="_blank" rel="noopener">Visit portal →</a>
       </article>
       <article class="card">
         <span class="num">02</span>
-        <h3>Project Two</h3>
-        <p>A short description of the problem, what you built, and the result it delivered.</p>
-        <a href="#">View project →</a>
+        <h3>SNB Capital Corporate Savings Platform</h3>
+        <p>A web portal for Aramco subsidiaries, including SASREF, SEDCO and Saudi Cement, to manage their corporate savings and investment accounts with SNB Capital.</p>
+        <a href="https://corporatesavings.alahlicapital.com/login.aspx" target="_blank" rel="noopener">Visit portal →</a>
       </article>
       <article class="card">
         <span class="num">03</span>
-        <h3>Project Three</h3>
-        <p>A short description of the problem, what you built, and the result it delivered.</p>
-        <a href="#">View project →</a>
+        <h3>AI agents, payment SDK &amp; banking integrations</h3>
+        <p>My own projects: AI agents built with Google ADK and MCP, a real-time Arabic and English voice assistant, a .NET payment gateway SDK, Oracle EBS HR web services and an Azure chatbot client.</p>
+        <a href="https://github.com/samehsamirismail" target="_blank" rel="noopener">View on GitHub →</a>
       </article>
     </div>
   </section>
 
   <section id="contact">
     <h2>How to contact me</h2>
-    <p class="lead">Have a project in mind or just want to say hello? Reach out. I usually reply within a day or two.</p>
-    <!-- EDIT: replace with the contact details you want to show publicly -->
+    <p class="lead">I'm open to senior business analyst, solution architect, business architect and presales roles at Saudi banks, fintech firms and in government. The best way to reach me is LinkedIn.</p>
     <div class="contact">
-      <a class="btn primary" href="mailto:you@example.com">Email me</a>
-      <a class="btn" href="https://www.linkedin.com/in/samehsamirismail/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn primary" href="https://www.linkedin.com/in/samehsamirismail/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+      <a class="btn" href="https://github.com/samehsamirismail" target="_blank" rel="noopener">GitHub</a>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Sameh Samir</div>
+  <div class="wrap">© 2026 Sameh Samir Ismail</div>
 </footer>
 </body>
 </html>
