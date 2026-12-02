@@ -99,6 +99,8 @@
   .grid2 .card { padding: 20px; }
   .grid2 h4 { font-size: 16px; }
   .grid2 p { font-size: 14px; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 14px; }
+  .shots img { display: block; width: 100%; height: 150px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line-alt); }
   .card a.more { color: var(--accent); font-weight: 600; font-size: 14px; text-decoration: none; display: inline-block; margin-top: 14px; }
 
   .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -393,8 +395,12 @@
       <div class="grid2">
         <article class="card">
           <div class="proj-top"><h4>CARNECTED, Junction 2018</h4><span class="period">Nov 2018</span></div>
-          <p>A mobile app that lets drivers set their dashboard preferences. 2nd place in the Connected Car UX Challenge, Mobility track, in Helsinki.</p>
-          <ul class="tags"><li>UX</li><li>Mobile App</li><li>Hackathon</li></ul>
+          <p>A mobile app that lets drivers keep their dashboard preferences and other vehicle settings in a user profile, so the same settings can follow them to a rental car. Our team built it at Junction 2018 in Helsinki, and it was named Partner Challenge Runner-Up in Rightware's Connected Car UX Challenge, Mobility track, on 25 November 2018.</p>
+          <div class="shots">
+            <a href="images/Junction_2018_team.jpg" target="_blank" rel="noopener"><img src="images/Junction_2018_team.jpg" alt="Our team with the Partner Challenge Runner-Up certificates at Junction 2018, Helsinki" loading="lazy"></a>
+            <a href="images/Junction_2018_runner_up_certificate.jpg" target="_blank" rel="noopener"><img style="object-position: center top" src="images/Junction_2018_runner_up_certificate.jpg" alt="Partner Challenge Runner-Up certificate, Rightware Connected Car UX Challenge, Mobility track, Junction 2018" loading="lazy"></a>
+          </div>
+          <ul class="tags"><li>UX</li><li>Kanzi Studio</li><li>Kanzi Connect</li><li>Hackathon</li></ul>
         </article>
         <article class="card">
           <div class="proj-top"><h4>AI agent with an MCP server</h4><span class="period">GitHub</span></div>
