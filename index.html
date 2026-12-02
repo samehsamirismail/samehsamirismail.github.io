@@ -4,146 +4,513 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:title" content="Sameh Samir Ismail | Portfolio">
-<meta property="og:description" content="Sameh Samir Ismail - Portfolio Page">
+<meta property="og:description" content="Sameh Samir Ismail, Senior Business Analyst and Solution Architect in Riyadh: who I am, what I do, selected work, and how to reach me.">
 <meta property="og:image" content="/images/Profile_1200x630_v2.png">
 <link rel="icon" href="/images/Profile_icon.png">
-<title>Sameh Samir Ismail — Portfolio</title>
-<meta name="description" content="Sameh Samir Ismail, Senior Business Analyst and Solution Architect in Riyadh: who I am, what I do, selected work, and how to reach me.">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Sameh Samir Ismail | Portfolio</title>
+<meta name="description" content="Sameh Samir Ismail, Senior Business Analyst and Solution Architect in Riyadh, with more than 20 years on Saudi banking, fintech and government systems: who I am, what I do, selected work, and how to reach me.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f7f5f0; --surface: #ffffff; --text: #1d1d1f; --muted: #5f5f66;
-    --line: #e4e1da; --accent: #0f766e; --accent-soft: #e6f2f0;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #121315; --surface: #1b1c1f; --text: #ececee; --muted: #a1a1aa;
-      --line: #2c2d31; --accent: #5eead4; --accent-soft: #15302d;
-    }
+    --bg: #0f172a; --bg-alt: #1e293b; --card: #1e293b; --card-alt: #334155;
+    --line: #334155; --line-alt: #475569; --text: #f8fafc; --body: #cbd5e1; --muted: #94a3b8;
+    --accent: #60a5fa; --accent-strong: #2563eb; --accent-soft: rgba(37, 99, 235, .2); --accent-light: #93c5fd;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font: 16px/1.65 Inter, system-ui, sans-serif;
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, sans-serif; }
+  a { color: inherit; }
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  .narrow { max-width: 1000px; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: rgba(15, 23, 42, .9);
+        backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .container { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  nav .brand { font-weight: 800; font-size: 20px; text-decoration: none; color: var(--accent); white-space: nowrap; }
+  nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; overflow-x: auto; }
+  nav ul a { color: var(--body); text-decoration: none; font-size: 15px; font-weight: 500; white-space: nowrap; }
+  nav ul a:hover { color: var(--accent); }
+
+  .gradient-text { background: linear-gradient(90deg, #fff, var(--accent-light)); -webkit-background-clip: text;
+                   background-clip: text; color: transparent; }
+
+  #home { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; position: relative;
+          overflow: hidden; padding: 96px 0 140px; text-align: center;
+          background: linear-gradient(135deg, rgba(15,23,42,.5), rgba(30,41,59,.5), rgba(30,58,138,.5)); }
+  .glow { position: absolute; width: 380px; height: 380px; border-radius: 50%; filter: blur(64px); background: rgba(59,130,246,.12); }
+  .glow.one { top: 22%; left: 18%; } .glow.two { bottom: 22%; right: 18%; }
+  .hero { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+  .avatar { width: 128px; height: 128px; margin: 0 auto 20px; border-radius: 50%; border: 4px solid var(--accent);
+            display: block; object-fit: cover; box-shadow: 0 20px 40px rgba(0,0,0,.4); }
+  .hero h1 { font-size: clamp(36px, 7vw, 68px); line-height: 1.1; margin: 0 0 16px; font-weight: 800; }
+  .hero h2 { font-size: clamp(19px, 3vw, 28px); color: var(--accent-light); margin: 0 0 16px; font-weight: 600; }
+  .hero p { font-size: clamp(16px, 2vw, 19px); color: var(--body); max-width: 760px; margin: 0 auto 16px; }
+  .hero .where { color: var(--muted); font-size: 15px; margin-bottom: 32px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 8px; font-weight: 600;
+         text-decoration: none; transition: transform .2s, background .2s; }
+  .btn:hover { transform: scale(1.04); }
+  .btn.primary { background: var(--accent-strong); color: #fff; }
+  .btn.outline { border: 1px solid var(--accent); color: var(--accent); }
+  .btn.outline:hover { background: var(--accent); color: var(--bg); }
+  .stats { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(30,41,59,.5); backdrop-filter: blur(4px);
+           border-top: 1px solid var(--line); }
+  .stats .container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+  .stats b { display: block; font-size: 30px; color: var(--accent); }
+  .stats span { font-size: 14px; color: var(--body); }
+
+  section { padding: 88px 0; }
+  section.alt { background: var(--bg-alt); }
+  .head { text-align: center; margin-bottom: 48px; }
+  .head h2 { font-size: clamp(30px, 5vw, 48px); margin: 0 0 12px; font-weight: 800; }
+  .head p { font-size: 18px; color: var(--body); max-width: 760px; margin: 0 auto; }
+  .head p.role { color: var(--accent-light); font-weight: 600; font-size: clamp(18px, 2.4vw, 22px); }
+
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .about p { color: var(--muted); margin: 0 0 18px; }
+  .about p:first-child { color: var(--body); font-size: 18px; }
+  .facts { background: linear-gradient(135deg, var(--accent-strong), #1e40af); padding: 24px; border-radius: 10px; margin-bottom: 24px; }
+  .facts h3, .edu h3 { margin: 0 0 12px; font-size: 20px; }
+  .facts ul { margin: 0; padding-left: 18px; color: #dbeafe; font-size: 15px; }
+  .facts li { margin-bottom: 6px; }
+  .edu { background: var(--card-alt); padding: 24px; border-radius: 10px; }
+  .edu p { margin: 0; color: var(--body); font-weight: 500; }
+  .edu small { color: var(--muted); }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 32px; transition: border-color .3s, transform .3s; }
+  .card:hover { border-color: #3b82f6; }
+  .alt .card { background: var(--card-alt); border-color: var(--line-alt); }
+  .stack { display: grid; gap: 24px; }
+  .company { color: var(--accent); font-weight: 600; font-size: 17px; }
+  .company span { color: var(--muted); font-weight: 400; }
+  .card h3 { font-size: clamp(20px, 2.6vw, 24px); margin: 8px 0; }
+  .meta { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+  .card > p { color: var(--body); margin: 0 0 18px; }
+  .card h4 { margin: 0 0 10px; font-size: 16px; }
+  .points { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; list-style: none; padding: 0; margin: 0 0 20px; font-size: 14px; color: var(--body); }
+  .points li { position: relative; padding-left: 16px; }
+  .points li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+  .tags li { background: var(--accent-soft); color: var(--accent-light); padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 500; }
+  .proj-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .proj-top h4 { font-size: 20px; margin: 0; }
+  .period { color: var(--accent); font-size: 14px; font-weight: 500; white-space: nowrap; }
+  .proj-role { color: var(--accent-light); font-size: 14px; margin: 6px 0 12px; }
+  .sub { font-size: 20px; margin: 0 0 24px; }
+  .group { margin-bottom: 48px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid2 .card { padding: 20px; }
+  .grid2 h4 { font-size: 16px; }
+  .grid2 p { font-size: 14px; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 14px; }
+  .shots img { display: block; width: 100%; height: 150px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line-alt); }
+  .card a.more { color: var(--accent); font-weight: 600; font-size: 14px; text-decoration: none; display: inline-block; margin-top: 14px; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .skill.card { padding: 22px; }
+  .skill h3 { font-size: 18px; margin: 0 0 16px; color: #fff; }
+  .band { margin-top: 48px; background: linear-gradient(90deg, var(--bg-alt), rgba(30,58,138,.5)); border-radius: 14px; padding: 32px; text-align: center; }
+  .band h3 { margin: 0 0 20px; font-size: 24px; }
+  .band .tags { justify-content: center; gap: 12px; }
+  .band .tags li { border: 1px solid rgba(59,130,246,.3); padding: 8px 16px; border-radius: 999px; font-size: 14px; }
+
+  .cert { display: flex; gap: 12px; align-items: flex-start; padding: 22px; }
+  .cert:hover { transform: scale(1.03); }
+  .badge { width: 40px; height: 40px; flex: none; border-radius: 8px; background: var(--accent-strong); display: grid; place-items: center; }
+  .cert h3 { font-size: 16px; margin: 0 0 4px; line-height: 1.3; }
+  .cert small { color: var(--muted); font-size: 12px; }
+  .cert small b { color: var(--accent); font-weight: 500; }
+
+  #contact { text-align: center; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 680px; margin: 0 auto 32px; }
+  .tile { background: var(--bg-alt); border: 1px solid var(--line); border-radius: 10px; padding: 18px; text-decoration: none; color: var(--body); font-size: 14px; transition: border-color .3s; }
+  .tile:hover { border-color: #3b82f6; }
+  .tile svg { display: block; margin: 0 auto 8px; color: var(--accent); }
+  footer { border-top: 1px solid var(--line); padding: 28px 0; text-align: center; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 860px) {
+    nav .brand { display: none; }
+    .about, .grid2, .points { grid-template-columns: 1fr; }
+    .grid3 { grid-template-columns: 1fr 1fr; }
+    .stats { position: static; margin-top: 48px; }
+    .stats .container { grid-template-columns: 1fr 1fr; }
+    .stats b { font-size: 22px; }
+    #home { padding-bottom: 0; }
   }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
-  nav { position: sticky; top: 0; background: color-mix(in srgb, var(--bg) 88%, transparent);
-        backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); z-index: 10; }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
-  nav .brand { font-weight: 600; text-decoration: none; color: var(--text); }
-  nav ul { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; }
-  nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
-  nav a:hover { color: var(--accent); }
-  h1, h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; line-height: 1.15; }
-  header { padding: 88px 0 56px; }
-  .eyebrow { color: var(--accent); font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
-  header h1 { font-size: clamp(36px, 7vw, 58px); margin: 10px 0 18px; }
-  header p { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0; }
-  section { padding: 56px 0; border-top: 1px solid var(--line); }
-  section h2 { font-size: 30px; margin: 0 0 18px; }
-  .lead { color: var(--muted); max-width: 680px; }
-  .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; padding: 0; list-style: none; }
-  .skills li { background: var(--accent-soft); color: var(--accent); padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 500; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px;
-          display: flex; flex-direction: column; transition: transform .15s, border-color .15s; }
-  .card:hover { transform: translateY(-3px); border-color: var(--accent); }
-  .card .num { font-family: Fraunces, Georgia, serif; color: var(--accent); font-size: 22px; }
-  .card h3 { margin: 8px 0 6px; font-size: 18px; line-height: 1.3; }
-  .card p { color: var(--muted); margin: 0 0 16px; flex: 1; }
-  .services .card p { margin: 0; }
-  .card a { color: var(--accent); font-weight: 600; text-decoration: none; font-size: 14px; }
-  .contact { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
-  .btn { display: inline-block; padding: 11px 18px; border-radius: 10px; border: 1px solid var(--line);
-         background: var(--surface); color: var(--text); text-decoration: none; font-weight: 500; }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-  .btn:hover { border-color: var(--accent); }
-  footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
-  @media (max-width: 560px) { nav ul { gap: 12px; } nav .brand { display: none; } header { padding: 56px 0 40px; } }
+  @media (max-width: 560px) {
+    .grid3, .tiles { grid-template-columns: 1fr; }
+    .card { padding: 22px; }
+    section { padding: 64px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top">Sameh Samir Ismail</a>
+
+<nav aria-label="Main">
+  <div class="container">
+    <a class="brand" href="#home">Sameh Samir Ismail</a>
     <ul>
       <li><a href="#about">About</a></li>
-      <li><a href="#what">What I do</a></li>
-      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certifications">Certifications</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
 
-<main class="wrap" id="top">
-  <header>
-    <div class="eyebrow">Riyadh · Banking, Fintech &amp; Government</div>
-    <h1>Hi, I'm Sameh Samir Ismail.</h1>
-    <p>Senior Business Analyst and Solution Architect. I turn what business teams need into requirements engineers can build from without guessing.</p>
-  </header>
-
-  <section id="about">
-    <h2>Who am I?</h2>
-    <p class="lead">I'm a senior business analyst and solution architect based in Riyadh. For more than 20 years I've worked on banking and government systems in Saudi Arabia, for SNB, SNB Capital, Al Rajhi Bank, Bank Al Jazira, SASO and the General Court of Audit.</p>
-    <p class="lead">I spent my first ten years as an Oracle CRM developer at SNB, and I still think like one. When a business team describes what it needs, I'm already working out the data and integrations behind it and where it could break. Today I'm Manager of EPM Processes and Standards at EJADA.</p>
-  </section>
-
-  <section id="what">
-    <h2>What I do</h2>
-    <div class="grid services">
-      <div class="card"><h3>Business analysis</h3><p>Requirements workshops with stakeholders, then BRDs, use cases, user stories and BPMN process maps that business owners sign off, carried through UAT.</p></div>
-      <div class="card"><h3>Presales &amp; solution consulting</h3><p>Architecture, scope, demos and proofs of concept for bids, shaped so the delivery team can actually deliver them.</p></div>
-      <div class="card"><h3>Cloud &amp; DR programs</h3><p>PMO governance for Al Rajhi Bank's cloud migration, including the Skytap on Azure requirements with Microsoft, and the General Court of Audit's DR program.</p></div>
-      <div class="card"><h3>Reporting &amp; automation</h3><p>Power BI dashboards for management, and AI agents built in Microsoft Copilot Studio with RAG for day-to-day PMO work.</p></div>
+<main>
+<section id="home">
+  <div class="glow one"></div><div class="glow two"></div>
+  <div class="container hero">
+    <img class="avatar" src="profile.jpg" alt="Sameh Samir Ismail" width="128" height="128">
+    <h1 class="gradient-text">Hi, I'm Sameh Samir Ismail</h1>
+    <h2>Senior Business Analyst | Solution Architect</h2>
+    <p>More than 20 years on banking, capital markets and government systems in Saudi Arabia. I turn what business teams need into requirements engineers can build from without guessing.</p>
+    <div class="where">Riyadh, Saudi Arabia &nbsp;|&nbsp; Banking, Fintech and Government</div>
+    <div class="buttons">
+      <a class="btn primary" href="https://www.linkedin.com/in/samehsamirismail/" target="_blank" rel="noopener">LinkedIn Profile</a>
+      <a class="btn outline" href="#contact">Let's Connect</a>
     </div>
-    <ul class="skills">
-      <li>TOGAF 9</li>
-      <li>Certified ScrumMaster</li>
-      <li>ITIL</li>
-      <li>Google Cloud Digital Leader</li>
-      <li>Solution Architecture</li>
-      <li>Digital Transformation</li>
-    </ul>
-  </section>
+  </div>
+  <div class="stats">
+    <div class="container">
+      <div><b>20+</b><span>Years experience</span></div>
+      <div><b>6</b><span>Bank and government clients</span></div>
+      <div><b>TOGAF · CSM</b><span>Architecture and Scrum</span></div>
+      <div><b>2nd</b><span>Junction 2018 hackathon</span></div>
+    </div>
+  </div>
+</section>
 
-  <section id="work">
-    <h2>Examples of my work</h2>
-    <div class="grid">
+<section id="about" class="alt">
+  <div class="container narrow">
+    <div class="head"><h2 class="gradient-text">About Me</h2></div>
+    <div class="about">
+      <div>
+        <p>Senior business analyst and solution architect based in Riyadh. I have worked on banking and government systems for SNB, SNB Capital, Al Rajhi Bank, Bank Al Jazira, SASO and the General Court of Audit.</p>
+        <p>I spent my first ten years at SNB developing and integrating Oracle CRM, which is why engineers can build from my requirements as written. Since then I have led presales proposals and run PMO governance for cloud and disaster recovery programs.</p>
+        <p>More recently I have led Power BI and AI agent work that takes routine reporting off delivery teams. Today I am Manager of EPM Processes and Standards at EJADA, writing the standard project management process and building the Project Management Hub.</p>
+      </div>
+      <div>
+        <div class="facts">
+          <h3>Quick Facts</h3>
+          <ul>
+            <li>Requirements workshops, BRDs and BPMN process maps</li>
+            <li>Presales proposals and solution architecture for bids</li>
+            <li>PMO governance for cloud and DR programs</li>
+            <li>Power BI and AI agents in Microsoft Copilot Studio</li>
+            <li>TOGAF 9, Certified ScrumMaster and ITIL</li>
+            <li>Arabic and English, basic French</li>
+          </ul>
+        </div>
+        <div class="edu">
+          <h3>Education</h3>
+          <p>B.Sc. Computer Science</p>
+          <small>Alexandria University, Egypt • 1999 to 2004</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <div class="head">
+      <h2 class="gradient-text">Experience</h2>
+      <p class="role">Senior Business Analyst | Solution Architect | Presales</p>
+    </div>
+    <div class="stack">
       <article class="card">
-        <span class="num">01</span>
-        <h3>SASO Electronic Portal for Industrial Facilities</h3>
-        <p>Government portal where Saudi industrial facilities apply for ISO certificates. I led this program at EJADA from requirements to delivery.</p>
-        <a href="https://ie.saso.gov.sa/Pages/Home.aspx" target="_blank" rel="noopener">Visit portal →</a>
+        <div class="company">EJADA <span>• Full-time</span></div>
+        <h3>Manager, EPM Processes and Standards</h3>
+        <div class="meta">Nov 2026 to present • Riyadh, Saudi Arabia</div>
+        <p>Sets the project management standards for the Delivery Excellence and Support sector.</p>
+        <h4>Key achievements:</h4>
+        <ul class="points">
+          <li>Writing the standard project management process, from pre-initiation to closure, with a template for each stage</li>
+          <li>Building the Project Management Hub, a PMO portal for processes, templates, training and governance documents</li>
+          <li>Keeping Clarity PPM, Oracle Fusion ERP and the contract sheet system current</li>
+          <li>Using Microsoft Copilot and Amazon Quick in daily PMO work</li>
+        </ul>
+        <ul class="tags"><li>PMO</li><li>Clarity PPM</li><li>Oracle Fusion</li><li>Process Standardization</li><li>Microsoft Copilot</li><li>Amazon Quick</li></ul>
       </article>
+
       <article class="card">
-        <span class="num">02</span>
-        <h3>SNB Capital Corporate Savings Platform</h3>
-        <p>A web portal for Aramco subsidiaries, including SASREF, SEDCO and Saudi Cement, to manage their corporate savings and investment accounts with SNB Capital.</p>
-        <a href="https://corporatesavings.alahlicapital.com/login.aspx" target="_blank" rel="noopener">Visit portal →</a>
+        <div class="company">EJADA <span>• Full-time</span></div>
+        <h3>Manager, Reporting and Analytics Delivery</h3>
+        <div class="meta">Jan 2026 to Oct 2026 • Riyadh, Saudi Arabia</div>
+        <p>Led the team that built EJADA's internal reporting and delivery management tools.</p>
+        <h4>Key achievements:</h4>
+        <ul class="points">
+          <li>Ran requirements workshops with Sales, Finance and Operations, then wrote the BRDs and solution design</li>
+          <li>Mapped AS-IS and TO-BE flows in BPMN so data gaps were fixed before development</li>
+          <li>Designed UAT scenarios with business users and kept a traceability matrix to tests</li>
+          <li>Built the DES Hub Assistant, an AI agent in Copilot Studio with RAG</li>
+          <li>Delivered an executive Power BI KPI suite for revenue, P&amp;L, pipeline and portfolio performance</li>
+        </ul>
+        <ul class="tags"><li>Power BI</li><li>BPMN</li><li>UAT</li><li>Copilot Studio</li><li>RAG</li><li>SharePoint</li></ul>
       </article>
+
       <article class="card">
-        <span class="num">03</span>
-        <h3>AI agents, payment SDK &amp; banking integrations</h3>
-        <p>My own projects: AI agents built with Google ADK and MCP, a real-time Arabic and English voice assistant, a .NET payment gateway SDK, Oracle EBS HR web services and an Azure chatbot client.</p>
-        <a href="https://github.com/samehsamirismail" target="_blank" rel="noopener">View on GitHub →</a>
+        <div class="company">EJADA <span>• Full-time</span></div>
+        <h3>Senior Business Analyst / Delivery Lead, EJADA SaaS Products</h3>
+        <div class="meta">Sep 2025 to Dec 2025 • Riyadh, Saudi Arabia</div>
+        <p>Requirements and delivery for SaaS products built for Al Rajhi Bank's merchant and business customers.</p>
+        <h4>Key achievements:</h4>
+        <ul class="points">
+          <li>Elicited requirements with Al Rajhi Bank stakeholders and wrote the BRDs, functional specs and UAT scenarios</li>
+          <li>Covered ECR+, a merchant platform for POS, payments, ERP, CRM, loyalty and BNPL</li>
+          <li>Covered Lite Accounting, which connects to the bank through an Open Banking TSP connector</li>
+          <li>Ran the schedule, risk and issue log, weekly status meetings and formal change control</li>
+        </ul>
+        <ul class="tags"><li>FinTech</li><li>Open Banking</li><li>Payment Gateways</li><li>POS</li><li>BRD</li><li>Change Control</li></ul>
+      </article>
+
+      <article class="card">
+        <div class="company">EJADA <span>• Client: General Court of Audit</span></div>
+        <h3>Program Manager, Cloud Advance Program</h3>
+        <div class="meta">Jan 2025 to Nov 2025 • Riyadh, Saudi Arabia</div>
+        <p>Ran the client's cloud program: an OpenShift cluster, environment expansion with migration and disaster recovery, and its cloud strategy.</p>
+        <h4>Key achievements:</h4>
+        <ul class="points">
+          <li>Set up PMO governance for quality, risk, change, issues and deliverables</li>
+          <li>Managed dependencies between vendor teams through weekly status and escalation meetings</li>
+          <li>Ran root cause analysis on high-priority incidents with a preventive action register</li>
+          <li>Disaster recovery in place for production, and non-production moved to the Edarat cloud on schedule</li>
+        </ul>
+        <ul class="tags"><li>Cloud Migration</li><li>Disaster Recovery</li><li>OpenShift</li><li>PMO Governance</li><li>Risk Management</li></ul>
+      </article>
+
+      <article class="card">
+        <div class="company">EJADA <span>• Client: SASO</span></div>
+        <h3>Program Manager, SASO Electronic Portal for Industrial Facilities</h3>
+        <div class="meta">Apr 2024 to Mar 2026 • Riyadh, Saudi Arabia</div>
+        <p>Led delivery of the government portal where Saudi industrial facilities apply for and manage their ISO certificates.</p>
+        <h4>Key achievements:</h4>
+        <ul class="points">
+          <li>Owned scope, schedule, budget, risk and quality across parallel workstreams</li>
+          <li>Ran workshops with SASO business owners and wrote the BRD and functional spec for each module</li>
+          <li>Chaired weekly PMO and escalation meetings with SASO leadership</li>
+          <li>Portal live at ie.saso.gov.sa, and it led to the SASO Cloud Migration initiative</li>
+        </ul>
+        <ul class="tags"><li>Government e-Services</li><li>Program Management</li><li>Requirements Gathering</li><li>Stakeholder Management</li></ul>
+      </article>
+
+      <article class="card">
+        <div class="company">EJADA <span>• Presales and Al Rajhi Bank</span></div>
+        <h3>Senior Presales and Program Manager, Al Rajhi Bank Cloud Migration</h3>
+        <div class="meta">Mar 2023 to Mar 2024 • Jeddah, Saudi Arabia</div>
+        <p>Managed the bank's cloud migration and led technical proposals for banking and enterprise bids.</p>
+        <h4>Key achievements:</h4>
+        <ul class="points">
+          <li>Ran weekly risk reviews, an escalation process and a live risk and issue register</li>
+          <li>Followed up the requirements and GRC items for Skytap on Azure with Microsoft</li>
+          <li>Designed the solution architecture for Bank Al Jazira's Bilingual Customer Statements RFP</li>
+          <li>Helped design EJADA's application and infrastructure discovery framework</li>
+        </ul>
+        <ul class="tags"><li>Technical Presales</li><li>Solution Architecture</li><li>Microsoft Azure</li><li>OCI</li><li>Proposal Writing</li></ul>
+      </article>
+
+      <article class="card">
+        <div class="company">Bank Al Jazira <span>• Outsourced via EJADA</span></div>
+        <h3>Senior Business Analyst / Solution Architect</h3>
+        <div class="meta">Jan 2020 to Mar 2023 (and Jan 2015 to May 2016) • Jeddah, Saudi Arabia</div>
+        <p>Requirements and solution design for banking system initiatives in Retail, Operations and Compliance.</p>
+        <h4>Key achievements:</h4>
+        <ul class="points">
+          <li>Led requirements elicitation through stakeholder interviews and workshops</li>
+          <li>Wrote BRDs, functional and non-functional requirements and solution design documents</li>
+          <li>Mapped core banking processes in BPMN and ran gap and impact analysis</li>
+          <li>Wrote use cases and user stories, supported UAT and kept a requirements traceability matrix</li>
+        </ul>
+        <ul class="tags"><li>Business Analysis</li><li>BPMN</li><li>Use Cases</li><li>User Stories</li><li>Gap Analysis</li><li>UAT</li></ul>
+      </article>
+
+      <article class="card">
+        <div class="company">SNB Capital <span>• Outsourced via EJADA</span></div>
+        <h3>Project Manager / Business Analyst</h3>
+        <div class="meta">Jun 2016 to Mar 2019 • Jeddah, Saudi Arabia</div>
+        <p>Led delivery and wrote the requirements for SNB Capital systems covering investment, reporting, compliance and audit.</p>
+        <h4>Key achievements:</h4>
+        <ul class="points">
+          <li>Corporate Savings Platform for Aramco subsidiaries, delivered on schedule in Agile Scrum</li>
+          <li>MIS Portal, which became one of the main reporting tools for the CEO and Finance teams</li>
+          <li>Charles River IMS rollout for the buy-side investment team</li>
+          <li>CMA Circular Management and MKInsight audit tracking for compliance and audit</li>
+        </ul>
+        <ul class="tags"><li>Capital Markets</li><li>Scrum</li><li>BRD</li><li>Charles River IMS</li><li>SunGard Front Arena</li></ul>
+      </article>
+
+      <article class="card">
+        <div class="company">Earlier experience</div>
+        <h3>Al Rajhi Bank Jordan, SNB and IST Networks</h3>
+        <div class="meta">Jul 2004 to Dec 2019</div>
+        <ul class="points">
+          <li>Al Rajhi Bank Jordan (2019): led requirements and delivery for a Microsoft Dynamics CRM rollout with a chatbot and social hub</li>
+          <li>EJADA Presales (2015, 2018 to 2019): built the GACA HR mobile app proof of concept that won EJADA the project</li>
+          <li>SNB (2005 to 2014): moved from developer to delivery lead on Oracle CRM and ERP/GL, and led several releases</li>
+          <li>IST Networks, Egypt (2004 to 2005): built a point-of-sale application in Visual Basic and SQL Server</li>
+        </ul>
+        <ul class="tags"><li>Microsoft Dynamics CRM</li><li>Oracle CRM</li><li>Oracle E-Business Suite</li><li>PL/SQL</li></ul>
       </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="contact">
-    <h2>How to contact me</h2>
-    <p class="lead">I'm open to senior business analyst, solution architect, business architect and presales roles at Saudi banks, fintech firms and in government. The best way to reach me is LinkedIn.</p>
-    <div class="contact">
-      <a class="btn primary" href="https://www.linkedin.com/in/samehsamirismail/" target="_blank" rel="noopener">Message me on LinkedIn</a>
-      <a class="btn" href="https://github.com/samehsamirismail" target="_blank" rel="noopener">GitHub</a>
+<section id="projects" class="alt">
+  <div class="container">
+    <div class="head">
+      <h2 class="gradient-text">Projects</h2>
+      <p>Selected projects delivered for Saudi banks, government and my own work</p>
     </div>
-  </section>
+
+    <div class="group">
+      <h3 class="sub">Selected Projects</h3>
+      <div class="stack">
+        <article class="card">
+          <div class="proj-top"><h4>SASO Electronic Portal for Industrial Facilities</h4><span class="period">2024 to 2026</span></div>
+          <p class="proj-role">Program Manager</p>
+          <p>Government portal where Saudi industrial facilities apply for and manage their ISO certificates. I led it from requirements to delivery.</p>
+          <ul class="tags"><li>Government e-Services</li><li>Program Management</li><li>BRD</li></ul>
+          <a class="more" href="https://ie.saso.gov.sa/Pages/Home.aspx" target="_blank" rel="noopener">Visit portal →</a>
+        </article>
+        <article class="card">
+          <div class="proj-top"><h4>SNB Capital Corporate Savings Platform</h4><span class="period">2016 to 2017</span></div>
+          <p class="proj-role">Project Manager / Business Analyst</p>
+          <p>A web portal for Aramco subsidiaries, including SASREF, SEDCO and Saudi Cement, to manage their corporate savings and investment accounts with SNB Capital.</p>
+          <ul class="tags"><li>Capital Markets</li><li>Scrum</li><li>UAT</li></ul>
+          <a class="more" href="https://corporatesavings.alahlicapital.com/login.aspx" target="_blank" rel="noopener">Visit portal →</a>
+        </article>
+        <article class="card">
+          <div class="proj-top"><h4>Project Management Hub and DES Hub Assistant</h4><span class="period">2026</span></div>
+          <p class="proj-role">Manager, Reporting and Analytics Delivery / EPM Processes and Standards</p>
+          <p>A PMO portal for EJADA's Delivery Excellence and Support sector, with an AI assistant built in Copilot Studio that answers project managers' questions from the process and template libraries.</p>
+          <ul class="tags"><li>SharePoint</li><li>Copilot Studio</li><li>RAG</li><li>PMO</li></ul>
+        </article>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="sub">Other Projects</h3>
+      <div class="grid2">
+        <article class="card">
+          <div class="proj-top"><h4>CARNECTED, Junction 2018</h4><span class="period">Nov 2018</span></div>
+          <p>A mobile app that lets drivers keep their dashboard preferences and other vehicle settings in a user profile, so the same settings can follow them to a rental car. Our team built it at Junction 2018 in Helsinki, and it was named Partner Challenge Runner-Up in Rightware's Connected Car UX Challenge, Mobility track, on 25 November 2018.</p>
+          <div class="shots">
+            <a href="images/Junction_2018_team.jpg" target="_blank" rel="noopener"><img src="images/Junction_2018_team.jpg" alt="Our team with the Partner Challenge Runner-Up certificates at Junction 2018, Helsinki" loading="lazy"></a>
+            <a href="images/Junction_2018_runner_up_certificate.jpg" target="_blank" rel="noopener"><img style="object-position: center top" src="images/Junction_2018_runner_up_certificate.jpg" alt="Partner Challenge Runner-Up certificate, Rightware Connected Car UX Challenge, Mobility track, Junction 2018" loading="lazy"></a>
+          </div>
+          <ul class="tags"><li>UX</li><li>Kanzi Studio</li><li>Kanzi Connect</li><li>Hackathon</li></ul>
+        </article>
+        <article class="card">
+          <div class="proj-top"><h4>AI agent with an MCP server</h4><span class="period">GitHub</span></div>
+          <p>A Google ADK agent with a Python MCP server that pulls live Google Trends data.</p>
+          <ul class="tags"><li>Python</li><li>Google ADK</li><li>MCP</li></ul>
+          <a class="more" href="https://github.com/samehsamirismail" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <article class="card">
+          <div class="proj-top"><h4>Real-time voice assistant</h4><span class="period">GitHub</span></div>
+          <p>Talks with you in Arabic or English through the browser, built on the Gemini Live API over WebSockets.</p>
+          <ul class="tags"><li>Python</li><li>Gemini Live API</li><li>WebSockets</li></ul>
+          <a class="more" href="https://github.com/samehsamirismail" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <article class="card">
+          <div class="proj-top"><h4>Payment gateway SDK</h4><span class="period">GitHub</span></div>
+          <p>A .NET SDK and test app for card orders, capture, SADAD bill payments and PayPal.</p>
+          <ul class="tags"><li>C#</li><li>ASP.NET</li><li>Payments</li></ul>
+          <a class="more" href="https://github.com/samehsamirismail" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <article class="card">
+          <div class="proj-top"><h4>Human Capital mobile app integration</h4><span class="period">2015</span></div>
+          <p>Oracle EBS HRMS web services through Integrated SOA Gateway for an HR mobile app proof of concept.</p>
+          <ul class="tags"><li>Oracle EBS</li><li>PL/SQL</li><li>SOAP</li></ul>
+          <a class="more" href="https://github.com/samehsamirismail" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+        <article class="card">
+          <div class="proj-top"><h4>Hash Code 2019 photo slideshow</h4><span class="period">2019</span></div>
+          <p>A greedy C# solver for Google's Hash Code 2019 qualification problem, with a scorer that checks each output.</p>
+          <ul class="tags"><li>C#</li><li>Algorithms</li></ul>
+          <a class="more" href="https://github.com/samehsamirismail/SHS_HachCodeOnline2019" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="head">
+      <h2 class="gradient-text">Skills &amp; Technologies</h2>
+      <p>Business analysis, architecture and delivery for banking, fintech and government</p>
+    </div>
+    <div class="grid3">
+      <div class="skill card"><h3>Business Analysis</h3><ul class="tags"><li>Requirements Elicitation</li><li>BRD</li><li>Functional Specs</li><li>Use Cases</li><li>User Stories</li><li>Acceptance Criteria</li></ul></div>
+      <div class="skill card"><h3>Process and Modeling</h3><ul class="tags"><li>BPMN</li><li>AS-IS / TO-BE</li><li>Gap Analysis</li><li>Impact Analysis</li><li>Data Flow Diagrams</li></ul></div>
+      <div class="skill card"><h3>Architecture and Presales</h3><ul class="tags"><li>TOGAF</li><li>Solution Design</li><li>RFP Responses</li><li>Proofs of Concept</li><li>GRC Requirements</li></ul></div>
+      <div class="skill card"><h3>Delivery and PMO</h3><ul class="tags"><li>Agile Scrum</li><li>PMO Governance</li><li>UAT and RTM</li><li>Risk Management</li><li>Clarity PPM</li></ul></div>
+      <div class="skill card"><h3>Data and AI</h3><ul class="tags"><li>Power BI</li><li>Copilot Studio</li><li>RAG</li><li>Amazon Quick</li><li>SQL</li><li>Azure Synapse</li></ul></div>
+      <div class="skill card"><h3>Platforms and Tools</h3><ul class="tags"><li>Jira</li><li>Confluence</li><li>Azure DevOps</li><li>SharePoint</li><li>Oracle E-Business Suite</li><li>Dynamics CRM</li></ul></div>
+    </div>
+    <div class="band">
+      <h3>Professional Skills</h3>
+      <ul class="tags">
+        <li>Stakeholder Management</li><li>Requirements Workshops</li><li>Problem Solving</li><li>Root Cause Analysis</li>
+        <li>Leadership</li><li>Negotiation</li><li>Business and Technical Writing</li><li>Arabic and English</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="certifications" class="alt">
+  <div class="container">
+    <div class="head">
+      <h2 class="gradient-text">Certifications</h2>
+      <p>Architecture, agile delivery, IT service management and cloud</p>
+    </div>
+    <div class="grid3">
+      <div class="card cert"><div class="badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></div><div><h3>TOGAF 9 Certified</h3><small>The Open Group • <b>No. 82160</b></small></div></div>
+      <div class="card cert"><div class="badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></div><div><h3>TOGAF 9 Foundation</h3><small>The Open Group • <b>No. 81240</b></small></div></div>
+      <div class="card cert"><div class="badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></div><div><h3>Certified ScrumMaster (CSM)</h3><small>Scrum Alliance • <b>No. 216655</b></small></div></div>
+      <div class="card cert"><div class="badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></div><div><h3>ITIL Foundation V3</h3><small>IT service management • <b>No. 308839</b></small></div></div>
+      <div class="card cert"><div class="badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></div><div><h3>Google Cloud Digital Leader</h3><small>Google Cloud • <b>ID 60953</b></small></div></div>
+      <div class="card cert"><div class="badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></div><div><h3>MCSD: Web Applications</h3><small>Microsoft • <b>ID 10342647</b></small></div></div>
+      <div class="card cert"><div class="badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></div><div><h3>Microsoft Certified Professional (MCP)</h3><small>Microsoft • <b>ID E411-0089</b></small></div></div>
+      <div class="card cert"><div class="badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></div><div><h3>Microsoft Copilot Studio and AI Agents Bootcamp</h3><small>Udemy • <b>2026</b></small></div></div>
+      <div class="card cert"><div class="badge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></div><div><h3>Introduction to Amazon Quick Suite</h3><small>Udemy • <b>2026</b></small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container narrow">
+    <div class="head">
+      <h2 class="gradient-text">Let's Connect</h2>
+      <p>Open to senior business analyst, solution architect, business architect and presales roles at Saudi banks, fintech firms and in government.</p>
+    </div>
+    <div class="tiles">
+      <a class="tile" href="https://www.linkedin.com/in/samehsamirismail/" target="_blank" rel="noopener">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>
+        LinkedIn Profile
+      </a>
+      <a class="tile" href="https://github.com/samehsamirismail" target="_blank" rel="noopener">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+        GitHub
+      </a>
+      <div class="tile">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Riyadh, Saudi Arabia
+      </div>
+    </div>
+    <p style="color:var(--muted);font-size:14px;margin:0">The best way to reach me is a message on LinkedIn.</p>
+  </div>
+</section>
 </main>
 
-<footer>
-  <div class="wrap">© 2026 Sameh Samir Ismail</div>
-</footer>
+<footer><div class="container">© 2026 Sameh Samir Ismail</div></footer>
 </body>
 </html>
